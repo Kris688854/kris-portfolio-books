@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fafaf8">
+  <meta name="description" content="一本一本地翻阅个人作品集。点选作品墙上的任意封面，即可进入对应分册。">
+  <title>个人作品集</title>
+  <link rel="icon" type="image/svg+xml" href="assets/book.svg">
+  <link rel="stylesheet" href="style.css?v=film-paper-3">
+  <script defer src="collections.js?v=film-paper-3"></script>
+  <script defer src="app.js?v=film-paper-3"></script>
+</head>
+<body data-scene="intro" data-phase="text">
+  <header id="topbar" class="rail" inert>
+    <a class="masthead" href="#collections">个人作品集</a>
+    <nav aria-label="浏览方式">
+      <a class="bracket" id="wall-link" href="#collections">作品墙</a>
+      <a class="bracket" id="index-link" href="#index">文字目录</a>
+    </nav>
+    <a class="bracket utility" href="#cover" id="replay">重看开场</a>
+  </header>
+  <main>
+    <section id="wall" class="wall" aria-label="作品墙" tabindex="-1" inert>
+      <h1 class="sr">作品墙</h1>
+      <div id="world" class="world"></div>
+    </section>
+    <section id="index" class="reading index" aria-labelledby="index-heading" hidden>
+      <h1 id="index-heading" tabindex="-1">分册目录</h1>
+      <ol id="directory"></ol>
+    </section>
+    <section id="detail" class="reading detail" aria-labelledby="book-title" hidden></section>
+  </main>
+  <footer id="foot" class="rail" inert><span id="edition"></span><span id="hint"></span></footer>
+  <section id="intro" aria-label="作品集开场">
+    <h1 class="sr">个人作品集</h1>
+    <p id="intro-copy">
+      <span class="sr">我把作品整理成册，陈列在这里。你可以从任意一张封面开始翻阅。</span>
+      <span id="typed" aria-hidden="true"></span>
+    </p>
+    <button class="bracket" id="enter-wall" type="button">进入作品墙</button>
+    <div class="intro-counter" id="intro-counter" aria-hidden="true"></div>
+  </section>
+  <noscript><style>body > :not(noscript){display:none}</style><p>请启用 JavaScript 以浏览作品集。</p></noscript>
+</body>
+</html>

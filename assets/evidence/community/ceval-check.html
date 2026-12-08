@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C-Eval 公开样题 · 独立验算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#202f29;font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1220px;margin:0 auto;padding:27px clamp(18px,4vw,54px) 24px}.mast{display:flex;justify-content:space-between;border-bottom:1px solid #b6c3b4;padding-bottom:9px;font:15px/1.5 Consolas,monospace;color:#425c4a}.mast a,footer a{color:inherit}h1{font:500 clamp(27px,3.2vw,42px)/1.25 "SimSun",serif;margin:23px 0 9px}.intro{margin:0 0 23px;color:#48554d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:#fff;border:1px solid #c5cec6;padding:20px 22px;min-width:0}fieldset{margin:0;border:0;padding:0}legend,h2{font-size:17px;font-weight:650;margin-bottom:8px;padding:0}h2{margin:0 0 8px}.math{font:24px/1.6 Georgia,"Times New Roman",serif}.statement{margin:3px 0 11px}.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.options label{border:1px solid #c5cec6;display:flex;align-items:center;gap:.45em;padding:6px 9px;cursor:pointer}.options label:has(input:checked){border-color:#216144;background:#e5f3e8}input{accent-color:#276342}.options .math{font-size:20px}button{font:inherit;padding:7px 13px;cursor:pointer;border:1px solid #204932;background:#244c36;color:white;border-radius:2px;margin-top:12px}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ca730d;outline-offset:3px}.proof{border-left:3px solid #7b9b80;padding-left:14px;margin:12px 0 0}.proof p{margin:5px 0}.result{min-height:1.5em;margin:10px 0 0;color:#174d32;font-weight:650}footer{margin-top:16px;color:#4b574f;font-size:14px}sub{font-size:65%}[hidden]{display:none}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.mast{gap:16px;flex-wrap:wrap}.panel{padding:16px}.options{gap:6px}.math{font-size:21px}}
+</style>
+<main><div class="mast"><span>C-Eval / 初中数学 / dev / ID 0</span><a href="https://huggingface.co/datasets/ceval/ceval-exam/viewer/middle_school_mathematics/dev?row=0" target="_blank" rel="noopener">打开数据集原题</a></div>
+<h1>把三个横坐标排个序</h1><p class="intro">这道公开样题用来演示核验方法。可以先独立验算，再揭开数据集的参考答案。</p>
+<div class="grid"><section class="panel"><fieldset><legend>原题条件</legend>
+<p class="statement">A（<i>x</i><sub>1</sub>，−3）、B（<i>x</i><sub>2</sub>，−2）、C（<i>x</i><sub>3</sub>，1）都在同一条曲线上。</p>
+<div class="math"><i>y</i> = −(<i>k</i>² + 1) / <i>x</i></div>
+<p>哪个选项给出了从小到大的顺序？</p>
+<div class="options" id="options"></div>
+</fieldset></section>
+<section class="panel"><h2>独立验算</h2><p>分别代入三个纵坐标，保留字母 <i>k</i>，比较对所有实数 <i>k</i> 成立的关系。</p>
+<button id="derive" type="button" aria-expanded="false" aria-controls="proof">展开代入过程</button>
+<div class="proof" id="proof" hidden><p>令 <i>t</i> = <i>k</i>² + 1，则 <i>t</i> &gt; 0。</p><p><i>x</i><sub>1</sub> = <i>t</i> / 3，<i>x</i><sub>2</sub> = <i>t</i> / 2，<i>x</i><sub>3</sub> = −<i>t</i>。</p><p>负数在最前，两个正数中三分之一更小。</p></div>
+<button type="button" id="reveal">核对参考答案</button><p class="result" id="result" role="status"></p></section></div>
+<footer>题干和选项改编排版自 C-Eval 团队公开开发集，验算为本页推导。题目及改编采用 <a href="https://github.com/hkust-nlp/ceval/blob/main/LICENSE-DATA" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>。</footer></main>
+<script>
+const options={A:[1,2,3],B:[3,1,2],C:[2,1,3],D:[3,2,1]};
+for(const [letter,order] of Object.entries(options)){
+ const label=document.createElement('label'),input=document.createElement('input'),math=document.createElement('span');
+ input.type='radio';input.name='answer';input.value=letter;math.className='math';
+ math.innerHTML=order.map(i=>'<i>x</i><sub>'+i+'</sub>').join(' &lt; ');
+ label.append(input,document.createTextNode(letter),math);document.querySelector('#options').append(label);
+}
+const derive=document.querySelector('#derive'),proof=document.querySelector('#proof'),result=document.querySelector('#result');
+derive.onclick=()=>{proof.hidden=!proof.hidden;derive.textContent=proof.hidden?'展开代入过程':'收起代入过程';derive.setAttribute('aria-expanded',String(!proof.hidden))};
+document.querySelector('#reveal').onclick=()=>{const choice=document.querySelector('input:checked')?.value;result.textContent=choice?'所选 '+choice+'，数据集参考答案为 B。'+(choice==='B'?'两者一致。':'可展开代入过程，复查负号与分母。'):'数据集参考答案为 B。';};
+document.querySelector('#options').onchange=()=>{result.textContent=''};
+</script></html>
